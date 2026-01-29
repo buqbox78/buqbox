@@ -63,6 +63,15 @@ export default function ProductCard({ product }) {
           >
             <Heart className="h-4 w-4" />
           </Button>
+          
+          {/* Discount Badge */}
+          {hasDiscount && (
+            <Badge className="absolute top-2 left-2 bg-red-500 text-white font-bold">
+              {product.discount.type === 'percentage' 
+                ? `-${product.discount.value}%` 
+                : `-$${product.discount.value}`}
+            </Badge>
+          )}
         </div>
 
         <CardContent className="p-4">
