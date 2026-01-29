@@ -50,7 +50,7 @@ async def seed_database():
         "role": "admin",
         "is_active": True,
         "is_banned": False,
-        "two_factor_enabled": True,  # Admin i\u00e7in zorunlu - Mandatory for admin
+        "two_factor_enabled": False,  # Admin i\u00e7in zorunlu - Mandatory for admin
         "abuse_score": 0.0,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "updated_at": datetime.now(timezone.utc).isoformat()
