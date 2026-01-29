@@ -115,16 +115,16 @@ export default function ProductDetailPage() {
 
   if (loading) {
     return (
-      <div className=\"min-h-screen flex items-center justify-center\">
-        <div className=\"animate-spin h-8 w-8 border-4 border-primary border-t-transparent rounded-full\" />
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin h-8 w-8 border-4 border-primary border-t-transparent rounded-full" />
       </div>
     );
   }
 
   if (!product) {
     return (
-      <div className=\"min-h-screen flex items-center justify-center\">
-        <p className=\"text-muted-foreground\">Product not found</p>
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-muted-foreground">Product not found</p>
       </div>
     );
   }
