@@ -609,6 +609,25 @@ async def get_user_downloads(current_user: dict = Depends(get_current_user)):
                 })
     
     return downloads
+@api_router.get("/products/{product_id}/ownership")
+async def check_product_ownership(
+    product_id: str,
+    current_user: dict = Depends(get_current_user)
+):
+    """
+    Kullanıcının ürünü satın alıp almadığını kontrol et
+    Check if user has purchased the product
+    """
+    order = await db.orders.find_one({
+        "user_id": current_user["sub"],
+        "status": "paid",
+        "items.product_id": product_id
+    })
+    
+    return {
+        "has_purchased": bool(order),
+        "product_id": product_id
+    }
 
 @api_router.get("/download/{product_id}/{file_index}/token")
 async def generate_download_token(
