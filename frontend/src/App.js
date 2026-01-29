@@ -32,6 +32,7 @@ function App() {
               <Route path="/checkout/:orderId" element={<CheckoutPage />} />
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/dashboard/downloads" element={<DashboardPage />} />
+              <Route path="/admin" element={<AdminDashboard />} />
             </Routes>
           </main>
           <Toaster position="top-right" />
