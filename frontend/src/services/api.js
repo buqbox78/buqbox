@@ -50,6 +50,19 @@ export const productsAPI = {
   getOne: (id) => api.get(`/products/${id}`),
   create: (data) => api.post('/admin/products', data),
   update: (id, data) => api.put(`/admin/products/${id}`, data),
+  getFeatured: () => api.get('/homepage/featured'),
+  getTopRated: () => api.get('/homepage/top-rated'),
+  getNewReleases: () => api.get('/homepage/new-releases'),
+  getMostFavorited: () => api.get('/homepage/most-favorited'),
+  getCategoryProducts: (categoryId) => api.get(`/homepage/category/${categoryId}`),
+};
+
+export const adminAPI = {
+  getSettings: () => api.get('/admin/settings'),
+  updateSettings: (data) => api.put('/admin/settings', data),
+  getAllProducts: (params) => api.get('/admin/products/all', { params }),
+  createManualReview: (data) => api.post('/admin/reviews/manual', data),
+  deleteReview: (reviewId) => api.delete(`/admin/reviews/${reviewId}`),
 };
 
 export const categoriesAPI = {
