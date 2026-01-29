@@ -100,8 +100,21 @@ export default function ProductCard({ product }) {
         <CardFooter className="p-4 pt-0 flex items-center justify-between">
           <div>
             <p className="text-xs text-muted-foreground">Starting at</p>
-            <p className="text-2xl font-bold">${minPrice.toFixed(2)}</p>
+            <div className="flex items-baseline gap-2">
+              {hasDiscount && (
+                <p className="text-sm text-muted-foreground line-through">${minPrice.toFixed(2)}</p>
+              )}
+              <p className="text-2xl font-bold">${discountedPrice.toFixed(2)}</p>
+            </div>
           </div>
+          
+          {/* Favorite Count */}
+          {product.favorite_count > 0 && (
+            <div className="flex items-center gap-1 text-muted-foreground">
+              <Heart className="h-3 w-3 fill-current" />
+              <span className="text-xs">{product.favorite_count}</span>
+            </div>
+          )}
         </CardFooter>
       </Link>
     </Card>
