@@ -55,6 +55,7 @@ export const productsAPI = {
   getNewReleases: () => api.get('/homepage/new-releases'),
   getMostFavorited: () => api.get('/homepage/most-favorited'),
   getCategoryProducts: (categoryId) => api.get(`/homepage/category/${categoryId}`),
+  checkOwnership: (productId) => api.get(`/products/${productId}/ownership`),
 };
 
 export const adminAPI = {
