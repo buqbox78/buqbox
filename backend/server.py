@@ -609,6 +609,7 @@ async def get_user_downloads(current_user: dict = Depends(get_current_user)):
                 })
     
     return downloads
+
 @api_router.get("/products/{product_id}/ownership")
 async def check_product_ownership(
     product_id: str,
