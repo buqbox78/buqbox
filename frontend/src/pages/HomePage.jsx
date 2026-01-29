@@ -11,7 +11,11 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 
 export default function HomePage() {
   const [featuredProducts, setFeaturedProducts] = useState([]);
+  const [topRatedProducts, setTopRatedProducts] = useState([]);
+  const [newReleases, setNewReleases] = useState([]);
+  const [mostFavorited, setMostFavorited] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [categorySections, setCategorySections] = useState({});
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
@@ -21,12 +25,35 @@ export default function HomePage() {
 
   const loadData = async () => {
     try {
-      const [productsRes, categoriesRes] = await Promise.all([
-        productsAPI.getAll({ page: 1, page_size: 8 }),
+      const [
+        featuredRes,
+        topRatedRes,
+        newRes,
+        favoritedRes,
+        categoriesRes
+      ] = await Promise.all([
+        productsAPI.getFeatured(),
+        productsAPI.getTopRated(),
+        productsAPI.getNewReleases(),
+        productsAPI.getMostFavorited(),
         categoriesAPI.getAll()
       ]);
-      setFeaturedProducts(productsRes.data.products);
-      setCategories(categoriesRes.data.filter(c => c.show_on_homepage));
+      
+      setFeaturedProducts(featuredRes.data);
+      setTopRatedProducts(topRatedRes.data);
+      setNewReleases(newRes.data);
+      setMostFavorited(favoritedRes.data);
+      
+      const activeCategories = categoriesRes.data.filter(c => c.show_on_homepage).slice(0, 3);
+      setCategories(activeCategories);
+      
+      // Her kategori için ürün yükle - Load products for each category
+      const categoryData = {};
+      for (const cat of activeCategories) {
+        const res = await productsAPI.getCategoryProducts(cat.id);
+        categoryData[cat.id] = res.data;
+      }
+      setCategorySections(categoryData);
     } catch (error) {
       console.error('Failed to load data:', error);
     } finally {
