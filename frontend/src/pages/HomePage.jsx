@@ -152,7 +152,7 @@ export default function HomePage() {
       <section className="py-16 px-6 md:px-12 max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h2 className="text-4xl font-heading font-medium tracking-tight">Featured Products</h2>
+            <h2 className="text-4xl font-heading font-medium tracking-tight">🔥 Featured Products</h2>
             <p className="text-muted-foreground mt-2">Handpicked for you</p>
           </div>
           <Button 
@@ -173,12 +173,85 @@ export default function HomePage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-12">
-            {featuredProducts.map((product) => (
+            {featuredProducts.slice(0, 8).map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
         )}
       </section>
+
+      {/* Top Rated */}
+      <section className="py-16 px-6 md:px-12 max-w-7xl mx-auto bg-muted/30">
+        <div className="flex items-center justify-between mb-8">
+          <div>
+            <h2 className="text-4xl font-heading font-medium tracking-tight">⭐ Top Rated</h2>
+            <p className="text-muted-foreground mt-2">Loved by creators</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-12">
+          {topRatedProducts.slice(0, 8).map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      {/* New Releases */}
+      <section className="py-16 px-6 md:px-12 max-w-7xl mx-auto">
+        <div className="flex items-center justify-between mb-8">
+          <div>
+            <h2 className="text-4xl font-heading font-medium tracking-tight">🆕 New Releases</h2>
+            <p className="text-muted-foreground mt-2">Fresh off the press</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-12">
+          {newReleases.slice(0, 8).map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      {/* Most Favorited */}
+      <section className="py-16 px-6 md:px-12 max-w-7xl mx-auto bg-muted/30">
+        <div className="flex items-center justify-between mb-8">
+          <div>
+            <h2 className="text-4xl font-heading font-medium tracking-tight">❤️ Most Favorited</h2>
+            <p className="text-muted-foreground mt-2">Community favorites</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-12">
+          {mostFavorited.slice(0, 8).map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      {/* Category Sections */}
+      {categories.map((category) => (
+        <section key={category.id} className="py-16 px-6 md:px-12 max-w-7xl mx-auto">
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <h2 className="text-4xl font-heading font-medium tracking-tight">{category.name}</h2>
+              <p className="text-muted-foreground mt-2">{category.description}</p>
+            </div>
+            <Button 
+              variant="ghost" 
+              onClick={() => navigate(`/products?category=${category.id}`)}
+            >
+              View All
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+            {(categorySections[category.id] || []).map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      ))}
 
       {/* CTA Section */}
       <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
