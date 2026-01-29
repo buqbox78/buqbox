@@ -9,6 +9,8 @@ import { Heart, Star } from 'lucide-react';
 import { Button } from './ui/button';
 
 export default function ProductCard({ product }) {
+  const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
   const featuredImage = product.images?.find(img => img.is_featured) || product.images?.[0];
   const minPrice = Math.min(...(product.licenses?.map(l => l.price) || [0]));
   
@@ -29,6 +31,28 @@ export default function ProductCard({ product }) {
   
   const hasDiscount = product.discount?.enabled;
   const discountedPrice = hasDiscount ? getDiscountedPrice() : minPrice;
+
+  const handleFavorite = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    if (!isAuthenticated) {
+      toast.error('Favorilere eklemek için giriş yapın');
+      navigate('/login');
+      return;
+    }
+
+    try {
+      const response = await favoritesAPI.add(product.id);
+      toast.success(response.data.message || 'Ürün favorilerinize eklendi');
+    } catch (error) {
+      if (error.response?.data?.message) {
+        toast.info(error.response.data.message);
+      } else {
+        toast.error('Favorilere eklenemedi');
+      }
+    }
+  };
 
   return (
     <Card 
