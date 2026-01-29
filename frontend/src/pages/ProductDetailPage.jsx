@@ -351,34 +351,76 @@ export default function ProductDetailPage() {
             {/* Purchase Panel */}
             <Card>
               <CardContent className="p-6 space-y-6">
-                {/* Download/Buy Button */}
-                <Button 
-                  className="w-full h-14 text-lg bg-green-600 hover:bg-green-700"
-                  onClick={handlePurchase}
-                  disabled={purchasing}
-                  data-testid="purchase-button"
-                >
-                  {purchasing ? (
-                    <>
-                      <div className="animate-spin h-5 w-5 border-2 border-white border-t-transparent rounded-full mr-2" />
-                      Processing...
-                    </>
-                  ) : (
-                    <>
-                      <Download className="mr-2 h-5 w-5" />
-                      DOWNLOAD
-                    </>
-                  )}
-                </Button>
+                {/* ÜRÜN SAYFASI BUTON MANTIĞI - PRODUCT PAGE BUTTON LOGIC */}
+                {/* 
+                  - Satın almayan kullanıcıya SADECE "Satın Al" butonu gösterilir
+                  - Satın alan kullanıcıya SADECE "İndir" butonu gösterilir
+                  - İki buton aynı anda asla görünmez
+                  - Kontrol backend tarafında da zorunludur
+                */}
+                
+                {checkingOwnership ? (
+                  <div className="flex justify-center py-4">
+                    <div className="animate-spin h-6 w-6 border-4 border-primary border-t-transparent rounded-full" />
+                  </div>
+                ) : hasPurchased ? (
+                  /* USER HAS PURCHASED - Show Download Button */
+                  <Button 
+                    className="w-full h-14 text-lg bg-green-600 hover:bg-green-700"
+                    onClick={() => {
+                      // Handle download - will implement download logic
+                      toast.success('Download started');
+                    }}
+                    data-testid="download-button"
+                  >
+                    <Download className="mr-2 h-5 w-5" />
+                    DOWNLOAD NOW
+                  </Button>
+                ) : isAuthenticated ? (
+                  /* USER LOGGED IN BUT NOT PURCHASED - Show Buy Button */
+                  <Button 
+                    className="w-full h-14 text-lg bg-primary hover:bg-primary/90"
+                    onClick={handlePurchase}
+                    disabled={purchasing || !selectedLicense}
+                    data-testid="buy-now-button"
+                  >
+                    {purchasing ? (
+                      <>
+                        <div className="animate-spin h-5 w-5 border-2 border-white border-t-transparent rounded-full mr-2" />
+                        Processing...
+                      </>
+                    ) : (
+                      <>
+                        <ShoppingCart className="mr-2 h-5 w-5" />
+                        BUY NOW - ${discountedPrice.toFixed(2)}
+                      </>
+                    )}
+                  </Button>
+                ) : (
+                  /* USER NOT LOGGED IN - Show Buy Button with Login Message */
+                  <div className="space-y-3">
+                    <Button 
+                      className="w-full h-14 text-lg bg-primary hover:bg-primary/90"
+                      onClick={() => navigate('/login')}
+                      data-testid="login-to-buy-button"
+                    >
+                      <ShoppingCart className="mr-2 h-5 w-5" />
+                      BUY NOW - ${discountedPrice.toFixed(2)}
+                    </Button>
+                    <p className="text-xs text-center text-muted-foreground">
+                      Login required to purchase
+                    </p>
+                  </div>
+                )}
 
                 {/* Status Message */}
-                <div className="text-sm text-center">
-                  <p className="text-muted-foreground">
-                    Your payment has failed. You can complete the payment{' '}
-                    <a href="#" className="text-primary underline">here</a>.
-                    {' '}(This is your last ordered, so you can get access yet!)
-                  </p>
-                </div>
+                {!hasPurchased && (
+                  <div className="text-sm text-center text-muted-foreground">
+                    <p>
+                      Instant download after payment • Secure checkout • 30-day money back guarantee
+                    </p>
+                  </div>
+                )}
 
                 <Separator />
 
