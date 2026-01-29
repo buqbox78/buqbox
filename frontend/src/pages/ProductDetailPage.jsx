@@ -39,6 +39,8 @@ export default function ProductDetailPage() {
   const [loading, setLoading] = useState(true);
   const [purchasing, setPurchasing] = useState(false);
   const [relatedProducts, setRelatedProducts] = useState([]);
+  const [hasPurchased, setHasPurchased] = useState(false);
+  const [checkingOwnership, setCheckingOwnership] = useState(true);
 
   useEffect(() => {
     loadProduct();
@@ -59,11 +61,31 @@ export default function ProductDetailPage() {
         const relatedRes = await productsAPI.getCategoryProducts(response.data.category_id);
         setRelatedProducts(relatedRes.data.filter(p => p.id !== id).slice(0, 4));
       }
+
+      // Check if user has purchased this product
+      if (isAuthenticated) {
+        checkProductOwnership(id);
+      } else {
+        setCheckingOwnership(false);
+      }
     } catch (error) {
       console.error('Failed to load product:', error);
       toast.error('Product not found');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const checkProductOwnership = async (productId) => {
+    try {
+      // Check if user has purchased this product
+      const downloadsRes = await downloadsAPI.getAll();
+      const purchased = downloadsRes.data.some(d => d.product_id === productId);
+      setHasPurchased(purchased);
+    } catch (error) {
+      console.error('Failed to check ownership:', error);
+    } finally {
+      setCheckingOwnership(false);
     }
   };
 
