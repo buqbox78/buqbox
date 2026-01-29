@@ -712,7 +712,10 @@ async def add_favorite(
     product_id: str,
     current_user: dict = Depends(get_current_user)
 ):
-    """Favorilere ekle - Add to favorites"""
+    """
+    Favorilere ekle - Add to favorites
+    DB'ye kaydedilir ve favori say\u0131s\u0131 g\u00fcncellenir
+    """
     # Zaten favori mi kontrol - Check if already favorite
     existing = await db.favorites.find_one({
         "user_id": current_user["sub"],
@@ -720,10 +723,12 @@ async def add_favorite(
     })
     
     if existing:
-        return {"message": "Already in favorites"}
+        return {"message": "Already in favorites", "favorite_id": existing["id"]}
     
+    # Favoriye ekle - Add to favorites
+    favorite_id = str(uuid.uuid4())
     await db.favorites.insert_one({
-        "id": str(uuid.uuid4()),
+        "id": favorite_id,
         "user_id": current_user["sub"],
         "product_id": product_id,
         "created_at": datetime.now(timezone.utc).isoformat()
@@ -735,7 +740,11 @@ async def add_favorite(
         {"$inc": {"favorite_count": 1}}
     )
     
-    return {"message": "Added to favorites"}
+    return {
+        "message": "\u00dcr\u00fcn favorilerinize eklendi",
+        "favorite_id": favorite_id,
+        "product_id": product_id
+    }
 
 @api_router.delete("/favorites/{product_id}")
 async def remove_favorite(
