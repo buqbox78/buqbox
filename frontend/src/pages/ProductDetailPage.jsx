@@ -79,11 +79,12 @@ export default function ProductDetailPage() {
   const checkProductOwnership = async (productId) => {
     try {
       // Check if user has purchased this product
-      const downloadsRes = await downloadsAPI.getAll();
-      const purchased = downloadsRes.data.some(d => d.product_id === productId);
-      setHasPurchased(purchased);
+      const ownershipRes = await productsAPI.checkOwnership(productId);
+      setHasPurchased(ownershipRes.data.has_purchased);
     } catch (error) {
       console.error('Failed to check ownership:', error);
+      // If API call fails, assume not purchased
+      setHasPurchased(false);
     } finally {
       setCheckingOwnership(false);
     }
