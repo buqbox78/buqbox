@@ -812,6 +812,91 @@ async def update_admin_settings(
     )
     return {"message": "Settings updated successfully"}
 
+@api_router.get("/admin/products/all", response_model=ProductListResponse)
+async def get_all_products_admin(
+    current_admin: dict = Depends(get_current_admin),
+    page: int = 1,
+    page_size: int = 20
+):
+    """
+    Tüm ürünleri getir (admin) - Get all products (admin)
+    Aktif olmayan ürünleri de içerir - Includes inactive products
+    """
+    query = {}
+    total = await db.products.count_documents(query)
+    
+    products = await db.products.find(query, {"_id": 0}) \
+        .skip((page - 1) * page_size) \
+        .limit(page_size) \
+        .to_list(page_size)
+    
+    return ProductListResponse(
+        products=[ProductResponse(**p) for p in products],
+        total=total,
+        page=page,
+        page_size=page_size
+    )
+
+@api_router.post("/admin/reviews/manual", response_model=ReviewResponse)
+async def create_manual_review(
+    review_data: dict,
+    current_admin: dict = Depends(get_current_admin)
+):
+    """
+    Manuel yorum oluştur (admin) - Create manual review (admin)
+    Admin demo/test yorumları ekleyebilir - Admin can add demo/test reviews
+    """
+    review_doc = {
+        "id": str(uuid.uuid4()),
+        "product_id": review_data["product_id"],
+        "user_id": "admin",
+        "user_name": review_data.get("user_name", "Verified Buyer"),
+        "rating": review_data["rating"],
+        "comment": review_data.get("comment", ""),
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    
+    await db.reviews.insert_one(review_doc)
+    
+    # Ürün ortalama puanını güncelle - Update product average rating
+    reviews = await db.reviews.find({"product_id": review_data["product_id"]}).to_list(1000)
+    avg_rating = sum(r["rating"] for r in reviews) / len(reviews)
+    
+    await db.products.update_one(
+        {"id": review_data["product_id"]},
+        {"$set": {"average_rating": avg_rating, "review_count": len(reviews)}}
+    )
+    
+    return ReviewResponse(**review_doc)
+
+@api_router.delete("/admin/reviews/{review_id}")
+async def delete_review(
+    review_id: str,
+    current_admin: dict = Depends(get_current_admin)
+):
+    """Yorum sil (admin) - Delete review (admin)"""
+    review = await db.reviews.find_one({"id": review_id})
+    if not review:
+        raise HTTPException(status_code=404, detail="Review not found")
+    
+    await db.reviews.delete_one({"id": review_id})
+    
+    # Ürün ortalama puanını güncelle - Update product average rating
+    reviews = await db.reviews.find({"product_id": review["product_id"]}).to_list(1000)
+    if reviews:
+        avg_rating = sum(r["rating"] for r in reviews) / len(reviews)
+        await db.products.update_one(
+            {"id": review["product_id"]},
+            {"$set": {"average_rating": avg_rating, "review_count": len(reviews)}}
+        )
+    else:
+        await db.products.update_one(
+            {"id": review["product_id"]},
+            {"$set": {"average_rating": 0.0, "review_count": 0}}
+        )
+    
+    return {"message": "Review deleted successfully"}
+
 # ============================================
 # STRIPE WEBHOOK
 # ============================================
