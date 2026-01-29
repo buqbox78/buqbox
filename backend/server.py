@@ -793,7 +793,9 @@ async def get_admin_settings(current_admin: dict = Depends(get_current_admin)):
             "smtp_port": 587,
             "smtp_user": "",
             "smtp_password": "",
-            "force_2fa": False
+            "force_2fa": False,
+            "enable_2fa_admin": False,  # 2FA admin için varsayılan kapalı
+            "enable_2fa_users": False   # 2FA kullanıcılar için varsayılan kapalı
         }
     return settings
 
