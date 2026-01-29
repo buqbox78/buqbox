@@ -330,7 +330,7 @@ async def seed_database():
     print("Admin:")
     print("  Email: admin@marketplace.com")
     print("  Password: admin123")
-    print("  Note: 2FA is ENABLED (codes will be logged)")
+    print("  Note: 2FA is DISABLED by default (can be enabled from admin panel)")
     print()
     print("Demo User:")
     print("  Email: demo@marketplace.com")
