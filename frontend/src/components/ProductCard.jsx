@@ -11,6 +11,24 @@ import { Button } from './ui/button';
 export default function ProductCard({ product }) {
   const featuredImage = product.images?.find(img => img.is_featured) || product.images?.[0];
   const minPrice = Math.min(...(product.licenses?.map(l => l.price) || [0]));
+  
+  // İndirim hesapla - Calculate discount
+  const getDiscountedPrice = () => {
+    if (!product.discount?.enabled) return minPrice;
+    
+    const now = new Date();
+    if (product.discount.start_date && new Date(product.discount.start_date) > now) return minPrice;
+    if (product.discount.end_date && new Date(product.discount.end_date) < now) return minPrice;
+    
+    if (product.discount.type === 'percentage') {
+      return minPrice * (1 - product.discount.value / 100);
+    } else {
+      return Math.max(0, minPrice - product.discount.value);
+    }
+  };
+  
+  const hasDiscount = product.discount?.enabled;
+  const discountedPrice = hasDiscount ? getDiscountedPrice() : minPrice;
 
   return (
     <Card 
