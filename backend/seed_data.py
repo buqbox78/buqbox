@@ -258,6 +258,25 @@ async def seed_database():
             {"license_id": license_ids[2], "price": 99.00, "is_available": True}
         ]
         
+        # Baz\u0131 \u00fcr\u00fcnlere indirim ekle - Add discount to some products
+        discount = None
+        if idx % 3 == 0:  # Her 3 \u00fcr\u00fcnden birine indirim - Discount every 3rd product
+            discount = {
+                "enabled": True,
+                "type": "percentage",
+                "value": 40.0,
+                "start_date": datetime.now(timezone.utc).isoformat(),
+                "end_date": (datetime.now(timezone.utc).replace(year=2026)).isoformat()
+            }
+        elif idx % 5 == 0:  # Her 5. \u00fcr\u00fcne sabit indirim - Fixed discount every 5th product
+            discount = {
+                "enabled": True,
+                "type": "fixed",
+                "value": 5.0,
+                "start_date": datetime.now(timezone.utc).isoformat(),
+                "end_date": (datetime.now(timezone.utc).replace(year=2026)).isoformat()
+            }
+        
         product = {
             "id": str(uuid.uuid4()),
             "title": title,
@@ -271,9 +290,10 @@ async def seed_database():
             "images": product_images,
             "files": product_files,
             "licenses": product_licenses,
-            "average_rating": 0.0,
-            "review_count": 0,
-            "favorite_count": 0,
+            "discount": discount,
+            "average_rating": round(3.5 + (idx % 3) * 0.5, 1),  # 3.5 - 5.0 aras\u0131 - Between 3.5-5.0
+            "review_count": (idx % 10) + 5,  # 5-14 aras\u0131 yorum - 5-14 reviews
+            "favorite_count": (idx % 20) + 10,  # 10-29 aras\u0131 favori - 10-29 favorites
             "download_count": 0,
             "status": "active",
             "created_at": datetime.now(timezone.utc).isoformat(),
