@@ -139,6 +139,72 @@ async def enable_2fa(current_user: dict = Depends(get_current_user)):
         raise HTTPException(status_code=400, detail=str(e))
 
 # ============================================
+# HOMEPAGE ENDPOINTS
+# ============================================
+
+@api_router.get("/homepage/featured", response_model=List[ProductResponse])
+async def get_featured_products(limit: int = 8):
+    """
+    Öne çıkan ürünler - Featured products
+    En yüksek rating ve favori sayısına göre - Based on highest rating and favorites
+    """
+    products = await db.products.find(
+        {"is_active": True},
+        {"_id": 0}
+    ).sort([("average_rating", -1), ("favorite_count", -1)]).limit(limit).to_list(limit)
+    
+    return [ProductResponse(**p) for p in products]
+
+@api_router.get("/homepage/top-rated", response_model=List[ProductResponse])
+async def get_top_rated_products(limit: int = 8):
+    """
+    En yüksek puanlı ürünler - Top rated products
+    """
+    products = await db.products.find(
+        {"is_active": True, "average_rating": {"$gte": 4.0}},
+        {"_id": 0}
+    ).sort([("average_rating", -1), ("review_count", -1)]).limit(limit).to_list(limit)
+    
+    return [ProductResponse(**p) for p in products]
+
+@api_router.get("/homepage/new-releases", response_model=List[ProductResponse])
+async def get_new_releases(limit: int = 8):
+    """
+    Yeni çıkanlar - New releases
+    """
+    products = await db.products.find(
+        {"is_active": True},
+        {"_id": 0}
+    ).sort([("created_at", -1)]).limit(limit).to_list(limit)
+    
+    return [ProductResponse(**p) for p in products]
+
+@api_router.get("/homepage/most-favorited", response_model=List[ProductResponse])
+async def get_most_favorited(limit: int = 8):
+    """
+    En çok favorilenen ürünler - Most favorited products
+    """
+    products = await db.products.find(
+        {"is_active": True},
+        {"_id": 0}
+    ).sort([("favorite_count", -1)]).limit(limit).to_list(limit)
+    
+    return [ProductResponse(**p) for p in products]
+
+@api_router.get("/homepage/category/{category_id}", response_model=List[ProductResponse])
+async def get_category_products(category_id: str, limit: int = 4):
+    """
+    Kategoriye göre ürünler - Products by category
+    Her kategori için 4 ürün - 4 products per category
+    """
+    products = await db.products.find(
+        {"is_active": True, "category_id": category_id},
+        {"_id": 0}
+    ).sort([("average_rating", -1)]).limit(limit).to_list(limit)
+    
+    return [ProductResponse(**p) for p in products]
+
+# ============================================
 # PRODUCT ENDPOINTS
 # ============================================
 
