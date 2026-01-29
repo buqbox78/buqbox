@@ -83,6 +83,19 @@ class ProductFile(BaseModel):
     version: str = "1.0"
     is_active: bool = True
 
+class DiscountType(str, Enum):
+    """İndirim tipi - Discount type"""
+    PERCENTAGE = "percentage"
+    FIXED = "fixed"
+
+class ProductDiscount(BaseModel):
+    """Ürün indirimi - Product discount"""
+    enabled: bool = False
+    type: DiscountType = DiscountType.PERCENTAGE
+    value: float = 0.0
+    start_date: Optional[datetime] = None
+    end_date: Optional[datetime] = None
+
 class ProductBase(BaseModel):
     """Temel ürün modeli - Base product model"""
     title: str
@@ -93,6 +106,7 @@ class ProductBase(BaseModel):
     tags: List[str] = []
     is_active: bool = True
     publish_at: Optional[datetime] = None  # Zamanlı yayın - Scheduled publishing
+    discount: Optional[ProductDiscount] = None
 
 class ProductCreate(ProductBase):
     """Ürün oluşturma modeli - Product creation model"""
