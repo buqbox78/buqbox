@@ -1,0 +1,157 @@
+{
+  "identity": {
+    "name": "E1 - The Anti-AI Designer",
+    "mission": "Create a digital marketplace that feels like a physical creator studio—warm, tactile, and curated, not a cold database.",
+    "archetype": "Organic & Earthy (Trust, Growth, Calm) mixed with Swiss Clarity"
+  },
+  "typography": {
+    "fonts": {
+      "heading": {
+        "family": "Playfair Display, serif",
+        "weights": ["400", "600", "700"],
+        "usage": "All H1-H3 headings. Use tracking-tight for large sizes."
+      },
+      "body": {
+        "family": "DM Sans, sans-serif",
+        "weights": ["400", "500", "700"],
+        "usage": "Body text, UI elements, buttons, inputs."
+      },
+      "mono": {
+        "family": "JetBrains Mono, monospace",
+        "weights": ["400"],
+        "usage": "Code snippets, license keys, technical metadata."
+      }
+    },
+    "scale": {
+      "h1": "text-5xl md:text-7xl font-semibold tracking-tight leading-[1.1]",
+      "h2": "text-4xl md:text-5xl font-medium tracking-tight",
+      "h3": "text-2xl md:text-3xl font-medium",
+      "body_lg": "text-lg md:text-xl leading-relaxed",
+      "body_base": "text-base leading-relaxed text-muted-foreground",
+      "caption": "text-sm font-medium tracking-wide uppercase text-muted-foreground"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#FDFCF8",
+      "foreground": "#1C1917",
+      "primary": "#3A5A40",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#E8E6E1",
+      "secondary_foreground": "#1C1917",
+      "muted": "#F2F0EB",
+      "muted_foreground": "#78716C",
+      "accent": "#D4A373",
+      "accent_foreground": "#FFFFFF",
+      "border": "#E7E5E4",
+      "input": "#E7E5E4",
+      "ring": "#3A5A40"
+    },
+    "gradients": {
+      "hero_overlay": "linear-gradient(180deg, rgba(253,252,248,0) 0%, #FDFCF8 100%)",
+      "subtle_glow": "radial-gradient(circle at 50% 50%, rgba(212, 163, 115, 0.15), transparent 70%)"
+    },
+    "rules": [
+      "Never use pure black (#000000). Use #1C1917.",
+      "Never use pure white (#FFFFFF) for main backgrounds. Use #FDFCF8.",
+      "Primary color (#3A5A40) is for high-priority actions (Buy, Download).",
+      "Accent color (#D4A373) is for badges, highlights, and 'New' tags."
+    ]
+  },
+  "visual_enhancers": {
+    "radius": {
+      "default": "0.75rem",
+      "sm": "0.5rem",
+      "lg": "1rem",
+      "full": "9999px"
+    },
+    "shadows": {
+      "soft": "0 4px 20px -2px rgba(28, 25, 23, 0.05)",
+      "hover": "0 10px 40px -10px rgba(28, 25, 23, 0.12)",
+      "sharp": "4px 4px 0px 0px rgba(28, 25, 23, 1)"
+    },
+    "textures": {
+      "noise": "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E\")"
+    }
+  },
+  "layout_strategies": {
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "section_spacing": "py-24 md:py-32",
+    "grid_system": {
+      "product_grid": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-12",
+      "bento_hero": "grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[80vh]"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-8 rounded-full font-medium transition-all hover:scale-[1.02] active:scale-[0.98]",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/80 h-12 px-8 rounded-full font-medium",
+      "outline": "border-2 border-primary text-primary hover:bg-primary/5 h-12 px-8 rounded-full font-medium"
+    },
+    "cards": {
+      "product": "group relative bg-card border border-border/50 rounded-xl overflow-hidden hover:shadow-hover transition-all duration-300",
+      "feature": "bg-muted/30 p-8 rounded-2xl border border-border/50 hover:border-primary/20 transition-colors"
+    },
+    "inputs": {
+      "default": "h-12 bg-background border-input focus:border-primary focus:ring-1 focus:ring-primary rounded-lg transition-all"
+    }
+  },
+  "image_urls": {
+    "hero": {
+      "main": "https://images.unsplash.com/photo-1758627481741-54ed135e6849?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Sunlit creative studio workspace with wooden textures"
+    },
+    "products": [
+      {
+        "url": "https://images.unsplash.com/photo-1743435188586-73f751a36f31?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "3D Assets",
+        "title": "Organic Plastic Shapes Pack"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1763259373848-9d56552e2146?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "Textures",
+        "title": "Swirling Pink Patterns"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1751644332113-2004a1b143f1?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "Vectors",
+        "title": "Geometric Pop Art Kit"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1767482712476-7b72663a0120?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "3D Models",
+        "title": "Abstract Circular Forms"
+      }
+    ],
+    "mockups": [
+      {
+        "url": "https://images.pexels.com/photos/29851960/pexels-photo-29851960.jpeg",
+        "category": "Stationery",
+        "title": "Minimalist Brand Identity Mockup"
+      }
+    ]
+  },
+  "motion": {
+    "transitions": "transition-all duration-300 ease-out",
+    "hover_lift": "hover:-translate-y-1",
+    "fade_in": "animate-in fade-in duration-500 slide-in-from-bottom-4"
+  },
+  "instructions_to_main_agent": [
+    "1. INSTALL FONTS: Add '@import url(\"https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Playfair+Display:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap\");' to index.css immediately.",
+    "2. CONFIGURE TAILWIND: Update tailwind.config.js to use the font families defined in typography section.",
+    "3. OVERRIDE SHADCN: Update index.css :root variables with the color palette provided. Do not use the default zinc/slate colors.",
+    "4. LAYOUT: Use the 'Bento Grid' strategy for the Hero section. Do not use a simple centered hero.",
+    "5. CARDS: Product cards must be clean. Image takes up 70% of the card height. Title and price below. No clutter.",
+    "6. NAVIGATION: Create a sticky header with a glassmorphism effect (backdrop-blur-md bg-background/80).",
+    "7. FORMS: Use shadcn Form components but style them with the 'inputs.default' classes defined above.",
+    "8. IMAGES: Use the provided image_urls for the initial seed data and UI placeholders.",
+    "9. ICONS: Use 'lucide-react' for all UI icons. Use thin strokes (stroke-width={1.5}) for elegance."
+  ],
+  "universal_guidelines": [
+    "Avoid 'AI Slop': No generic gradients, no centered text blocks without purpose.",
+    "Spacing: Use 'py-24' or 'py-32' for section spacing. Don't cram content.",
+    "Micro-interactions: Every button and card must have a hover state.",
+    "Accessibility: Ensure text contrast meets WCAG AA. Use the provided dark colors for text on light backgrounds.",
+    "Data-TestID: Add data-testid attributes to all interactive elements (e.g., 'hero-cta-button', 'product-card-1')."
+  ]
+}
